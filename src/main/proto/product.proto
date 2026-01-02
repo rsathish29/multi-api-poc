@@ -1,0 +1,86 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.poc.multiapi.grpc.generated";
+option java_outer_classname = "ProductProto";
+
+package product;
+
+// Product message representing a product entity
+message Product {
+  int64 id = 1;
+  string name = 2;
+  string description = 3;
+  string price = 4; // Using string for BigDecimal compatibility
+  string category = 5;
+  string created_at = 6;
+  string updated_at = 7;
+}
+
+// Request message for creating a product
+message CreateProductRequest {
+  string name = 1;
+  string description = 2;
+  string price = 3;
+  string category = 4;
+}
+
+// Request message for getting a product by ID
+message GetProductRequest {
+  int64 id = 1;
+}
+
+// Request message for updating a product
+message UpdateProductRequest {
+  int64 id = 1;
+  string name = 2;
+  string description = 3;
+  string price = 4;
+  string category = 5;
+}
+
+// Request message for deleting a product
+message DeleteProductRequest {
+  int64 id = 1;
+}
+
+// Response message for delete operation
+message DeleteProductResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+// Empty request for listing all products
+message ListProductsRequest {
+  // Optional: Add pagination parameters here
+  int32 page_size = 1;
+  int32 page_number = 2;
+}
+
+// Response containing a list of products
+message ProductListResponse {
+  repeated Product products = 1;
+  int32 total_count = 2;
+}
+
+// gRPC Service definition for Product operations
+service ProductService {
+  // Unary RPC - Get a single product by ID
+  rpc GetProduct(GetProductRequest) returns (Product);
+  
+  // Unary RPC - Create a new product
+  rpc CreateProduct(CreateProductRequest) returns (Product);
+  
+  // Unary RPC - Update an existing product
+  rpc UpdateProduct(UpdateProductRequest) returns (Product);
+  
+  // Unary RPC - Delete a product
+  rpc DeleteProduct(DeleteProductRequest) returns (DeleteProductResponse);
+  
+  // Unary RPC - List all products (returns list in single response)
+  rpc ListProducts(ListProductsRequest) returns (ProductListResponse);
+  
+  // Server Streaming RPC - Stream all products one by one
+  rpc StreamProducts(ListProductsRequest) returns (stream Product);
+}
+

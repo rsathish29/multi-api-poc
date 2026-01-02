@@ -1,0 +1,92 @@
+# Multi-API POC Application Configuration
+# This application demonstrates REST, gRPC, GraphQL, and WebSocket APIs
+
+spring:
+  application:
+    name: multi-api-poc
+
+  # H2 Database Configuration (In-Memory)
+  datasource:
+    url: jdbc:h2:mem:productsdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  # JPA Configuration
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  # H2 Console (for debugging)
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: true
+
+  # GraphQL Configuration
+  graphql:
+    graphiql:
+      enabled: true
+      path: /graphiql
+    path: /graphql
+    schema:
+      printer:
+        enabled: true
+    cors:
+      allowed-origins: "*"
+      allowed-methods: "*"
+      allowed-headers: "*"
+
+# Server Configuration
+server:
+  port: 8443
+  
+  # Additional HTTP port (non-SSL) - see HttpHttpsConfig.java
+  http:
+    port: 8080
+  
+  # SSL/TLS Configuration (HTTPS)
+  ssl:
+    key-store: classpath:keystore.p12
+    key-store-password: changeit
+    key-store-type: PKCS12
+    key-alias: multiapi
+  
+  # Enable HTTP/2 (requires HTTPS)
+  http2:
+    enabled: true
+
+# gRPC Server Configuration
+grpc:
+  server:
+    port: 9090
+    # Enable reflection for tools like grpcurl
+    reflection-service-enabled: true
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.poc.multiapi: DEBUG
+    org.springframework.graphql: DEBUG
+    net.devh.boot.grpc: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# Management endpoints (optional - for health checks)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+

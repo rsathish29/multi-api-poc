@@ -1,0 +1,10 @@
+.DS_Store
+.idea
+.vscode
+.mvn
+target
+pom.xml.releaseBackup
+release.properties
+.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties
+.mvn/wrapper/maven-wrapper.jar

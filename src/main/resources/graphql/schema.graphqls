@@ -1,0 +1,73 @@
+# GraphQL Schema for Product API
+# Demonstrates GraphQL queries, mutations, and subscriptions
+
+# Scalar types
+scalar DateTime
+scalar BigDecimal
+
+# Product type representing a product in our system
+type Product {
+    id: ID!
+    name: String!
+    description: String
+    price: BigDecimal!
+    category: String!
+    createdAt: DateTime
+    updatedAt: DateTime
+}
+
+# Input type for creating a product
+input CreateProductInput {
+    name: String!
+    description: String
+    price: BigDecimal!
+    category: String!
+}
+
+# Input type for updating a product
+input UpdateProductInput {
+    name: String!
+    description: String
+    price: BigDecimal!
+    category: String!
+}
+
+# Delete response
+type DeleteResponse {
+    success: Boolean!
+    message: String
+}
+
+# Query operations - for reading data
+type Query {
+    # Get all products
+    products: [Product!]!
+    
+    # Get a product by ID
+    product(id: ID!): Product
+    
+    # Search products by name
+    searchProducts(name: String!): [Product!]!
+    
+    # Get products by category
+    productsByCategory(category: String!): [Product!]!
+}
+
+# Mutation operations - for creating, updating, deleting data
+type Mutation {
+    # Create a new product
+    createProduct(input: CreateProductInput!): Product!
+    
+    # Update an existing product
+    updateProduct(id: ID!, input: UpdateProductInput!): Product
+    
+    # Delete a product
+    deleteProduct(id: ID!): DeleteResponse!
+}
+
+# Subscription operations - for real-time updates (optional)
+type Subscription {
+    # Subscribe to product updates
+    productUpdated: Product
+}
+
